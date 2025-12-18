@@ -1,0 +1,76 @@
+# =========================
+# Agentic Workflow in Python
+# =========================
+
+def get_temperature(city):
+    weather_data = {
+        "Delhi": 32,
+        "Mumbai": 30,
+        "Dallas": 12,
+        "London": 18
+    }
+    return weather_data.get(city, None)
+
+
+def planner(goal):
+    return [
+        "identify_input",
+        "call_tool",
+        "verify_result",
+        "generate_response"
+    ]
+
+
+def executor(steps, city):
+    context = {}
+
+    for step in steps:
+        if step == "identify_input":
+            context["city"] = city
+
+        elif step == "call_tool":
+            context["temperature"] = get_temperature(city)
+
+    return context
+
+
+def verifier(context):
+    temp = context.get("temperature")
+
+    if temp is None:
+        return False
+    if not isinstance(temp, int):
+        return False
+
+    return True
+
+
+def agentic_workflow(goal, city):
+    print("Starting Agentic Workflow...")
+    print("Goal:", goal)
+
+    plan = planner(goal)
+    print("Plan Created")
+
+    context = executor(plan, city)
+    print("Execution Completed")
+
+    verified = verifier(context)
+
+    if verified:
+        print("Verification Passed")
+        print("WORKFLOW SUCCESSFUL ✅")
+    else:
+        print("WORKFLOW FAILED ❌")
+
+
+# -------- RUN --------
+if __name__ == "__main__":
+    agentic_workflow(
+        goal="Find current temperature",
+        city="Dallas"
+    )
+
+
+
+
